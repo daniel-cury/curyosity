@@ -1,0 +1,338 @@
+{
+ "noruega/trondheim/capa.jpg": {
+  "arquivo": "File:Houses on Nidelva Riverfront, Trondheim, West view 20150605 3.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Houses_on_Nidelva_Riverfront,_Trondheim,_West_view_20150605_3.jpg",
+  "autor": "DXR",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "noruega/trondheim/nidaros.jpg": {
+  "arquivo": "File:Catedral de Nidaros, Trondheim, Noruega, 2019-09-06, DD 129.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Catedral_de_Nidaros,_Trondheim,_Noruega,_2019-09-06,_DD_129.jpg",
+  "autor": "Diego Delso",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "noruega/trondheim/ponte.jpg": {
+  "arquivo": "File:View from Gamle Bybro, Trondheim 04.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:View_from_Gamle_Bybro,_Trondheim_04.jpg",
+  "autor": "Satdeep Gill",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "noruega/bergen/capa.jpg": {
+  "arquivo": "File:Fassaden in Bryggen, Bergen N.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Fassaden_in_Bryggen,_Bergen_N.jpg",
+  "autor": "JoachimKohler-HB",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "noruega/bergen/floyen.jpg": {
+  "arquivo": "File:Vista de la Universidad de Bergen desde la montaña Fløyen, Bergen, Noruega, 2019-09-08, DD 44.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Vista_de_la_Universidad_de_Bergen_desde_la_monta%C3%B1a_Fl%C3%B8yen,_Bergen,_Noruega,_2019-09-08,_DD_44.jpg",
+  "autor": "Diego Delso",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "franca/lyon/capa.jpg": {
+  "arquivo": "File:Lyon , Saône, Palais de justice et Fourvières.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Lyon_,_Sa%C3%B4ne,_Palais_de_justice_et_Fourvi%C3%A8res.jpg",
+  "autor": "Philippe Alès",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "franca/lyon/vieux-lyon.jpg": {
+  "arquivo": "File:Lyon 5e - Rue du Bœuf - Food Traboule depuis le square du Bœuf.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Lyon_5e_-_Rue_du_B%C5%93uf_-_Food_Traboule_depuis_le_square_du_B%C5%93uf.jpg",
+  "autor": "Romainbehar",
+  "licenca": "CC0"
+ },
+ "franca/lyon/traboule.jpg": {
+  "arquivo": "File:Avignon - Rue Bernheim Lyon - View South towards Rue du Vieux Sextier.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Avignon_-_Rue_Bernheim_Lyon_-_View_South_towards_Rue_du_Vieux_Sextier.jpg",
+  "autor": "Txllxt TxllxT",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "franca/paris/montmartre.jpg": {
+  "arquivo": "File:Paris - Street musicians in Montmartre - 3930.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Paris_-_Street_musicians_in_Montmartre_-_3930.jpg",
+  "autor": "Jorge Royan",
+  "licenca": "CC BY-SA 3.0"
+ },
+ "china/pequim/capa.jpg": {
+  "arquivo": "File:Sunset of the Forbidden City 2006.JPG",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Sunset_of_the_Forbidden_City_2006.JPG",
+  "autor": "User:kallgan",
+  "licenca": "CC BY-SA 3.0"
+ },
+ "china/pequim/hutong.jpg": {
+  "arquivo": "File:Some Hutong in Beijing in 2026 - 2.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Some_Hutong_in_Beijing_in_2026_-_2.jpg",
+  "autor": "Renek78",
+  "licenca": "CC0"
+ },
+ "china/pequim/templo.jpg": {
+  "arquivo": "File:20200110 Temple of Heaven-1.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:20200110_Temple_of_Heaven-1.jpg",
+  "autor": "Balon Greyjoy",
+  "licenca": "CC0"
+ },
+ "china/xangai/capa.jpg": {
+  "arquivo": "File:The Bund at night, Shanghai, Aug 10 2023.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:The_Bund_at_night,_Shanghai,_Aug_10_2023.jpg",
+  "autor": "A Chinese ID",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "china/xangai/yuyuan.jpg": {
+  "arquivo": "File:Shanghai - Yu Garden - 0035.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Shanghai_-_Yu_Garden_-_0035.jpg",
+  "autor": "Stefan Fussan",
+  "licenca": "CC BY-SA 3.0"
+ },
+ "china/guilin/capa.jpg": {
+  "arquivo": "File:1 li jiang guilin yangshuo 2011.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:1_li_jiang_guilin_yangshuo_2011.jpg",
+  "autor": "chensiyuan",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "china/xian/capa.jpg": {
+  "arquivo": "File:51714-Terracota-Army.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:51714-Terracota-Army.jpg",
+  "autor": "xiquinhosilva",
+  "licenca": "CC BY 2.0"
+ },
+ "china/xian/muralha.jpg": {
+  "arquivo": "File:Xi'an city walls (89479).jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Xi%27an_city_walls_(89479).jpg",
+  "autor": "Ideophagous",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "franca/paris/capa.jpg": {
+  "arquivo": "File:Paris, Pont Neuf -- 2014 -- 1430.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Paris,_Pont_Neuf_--_2014_--_1430.jpg",
+  "autor": "Dietmar Rabich",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "china/pequim/muralha.jpg": {
+  "arquivo": "File:Pano mutianyu great wall.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Pano_mutianyu_great_wall.jpg",
+  "autor": "Fabienkhan",
+  "licenca": "CC BY-SA 2.5"
+ },
+ "china/guilin/panorama.jpg": {
+  "arquivo": "File:1 pano cuiping yangshuo 2016.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:1_pano_cuiping_yangshuo_2016.jpg",
+  "autor": "Chensiyuan",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "noruega/bodo/capa.jpg": {
+  "arquivo": "File:The lighthouse on the promontory of Nyholmen by Bodø harbor.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:The_lighthouse_on_the_promontory_of_Nyholmen_by_Bod%C3%B8_harbor.jpg",
+  "autor": "Frankemann",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "franca/nice/capa.jpg": {
+  "arquivo": "File:Promenade des Anglais (Nice), plage.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Promenade_des_Anglais_(Nice),_plage.jpg",
+  "autor": "Uhooep",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "franca/annecy/capa.jpg": {
+  "arquivo": "File:Canal du Thiou dans le vieil Annecy en soirée (août 2019).JPG",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Canal_du_Thiou_dans_le_vieil_Annecy_en_soir%C3%A9e_(ao%C3%BBt_2019).JPG",
+  "autor": "Florian Pépellin",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "franca/montpellier/capa.jpg": {
+  "arquivo": "File:Place de la Comédie Montpellier.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Place_de_la_Com%C3%A9die_Montpellier.jpg",
+  "autor": "Choinowski",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "franca/lille/capa.jpg": {
+  "arquivo": "File:Lille gd place arc en ciel.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Lille_gd_place_arc_en_ciel.jpg",
+  "autor": "Velvet",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "croacia/zagreb/capa.jpg": {
+  "arquivo": "File:Roof of St, Mark's Church, Zagreb.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Roof_of_St,_Mark%27s_Church,_Zagreb.jpg",
+  "autor": "Paula Borkovic",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "croacia/split/capa.jpg": {
+  "arquivo": "File:Split Waterfront, Looking Towards the Marjan Peninsula.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Split_Waterfront,_Looking_Towards_the_Marjan_Peninsula.jpg",
+  "autor": "Alistair Young",
+  "licenca": "CC BY 2.0"
+ },
+ "croacia/sibenik/capa.jpg": {
+  "arquivo": "File:Cathedral of St. James, Šibenik 01.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Cathedral_of_St._James,_%C5%A0ibenik_01.jpg",
+  "autor": "Bernard Gagnon",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "croacia/dubrovnik/capa.jpg": {
+  "arquivo": "File:Dubrovnik Old Town 1.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Dubrovnik_Old_Town_1.jpg",
+  "autor": "kallerna",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "croacia/plitvice/capa.jpg": {
+  "arquivo": "File:Plitvice Lakes1.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Plitvice_Lakes1.jpg",
+  "autor": "Tesla Delacroix",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "china/mongolia-interior/capa.jpg": {
+  "arquivo": "File:Sunset on the Inner Mongolia Grassland.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Sunset_on_the_Inner_Mongolia_Grassland.jpg",
+  "autor": "Camelliora",
+  "licenca": "CC BY 4.0"
+ },
+ "china/chongqing/capa.jpg": {
+  "arquivo": "File:Hongya Cave 20180520.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Hongya_Cave_20180520.jpg",
+  "autor": "xiquinhosilva",
+  "licenca": "CC BY 2.0"
+ },
+ "china/chengdu-leshan/capa.jpg": {
+  "arquivo": "File:Leshan Giant Buddha, 20161102.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Leshan_Giant_Buddha,_20161102.jpg",
+  "autor": "王计",
+  "licenca": "CC BY 2.5"
+ },
+ "china/guangzhou/capa.jpg": {
+  "arquivo": "File:Canton Tower 20241027.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Canton_Tower_20241027.jpg",
+  "autor": "Tim Wu",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "tailandia/phuket/capa.jpg": {
+  "arquivo": "File:Banana beach Phuket 2017 - 02.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Banana_beach_Phuket_2017_-_02.jpg",
+  "autor": "This photo was taken by Anton Zelenov. Please credit this wi",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "tailandia/bangkok/capa.jpg": {
+  "arquivo": "File:Templo Wat Arun, Bangkok, Tailandia, 2013-08-22, DD 30.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Templo_Wat_Arun,_Bangkok,_Tailandia,_2013-08-22,_DD_30.jpg",
+  "autor": "Diego Delso",
+  "licenca": "CC BY-SA 3.0"
+ },
+ "sri-lanka/colombo/capa.jpg": {
+  "arquivo": "File:Colombo Skyline Jan 2022.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Colombo_Skyline_Jan_2022.jpg",
+  "autor": "XKillSwitchXxx",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "sri-lanka/galle/capa.jpg": {
+  "arquivo": "File:Galle Fort lighthouse Leuchtturm (35113214702).jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Galle_Fort_lighthouse_Leuchtturm_(35113214702).jpg",
+  "autor": "FLASHPACKER TRAVELGUIDE",
+  "licenca": "CC BY-SA 2.0"
+ },
+ "sri-lanka/kandy/capa.jpg": {
+  "arquivo": "File:Island of Kandy lake.JPG",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Island_of_Kandy_lake.JPG",
+  "autor": "AntanO",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "sri-lanka/ella/capa.jpg": {
+  "arquivo": "File:SL Demodara near Ella asv2020-01 img02.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:SL_Demodara_near_Ella_asv2020-01_img02.jpg",
+  "autor": "A.Savin",
+  "licenca": "FAL"
+ },
+ "brasil/rio-de-janeiro/capa.jpg": {
+  "arquivo": "File:Sugarloaf Cable Car viewed from Rio de Janeiro, Brazil.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Sugarloaf_Cable_Car_viewed_from_Rio_de_Janeiro,_Brazil.jpg",
+  "autor": "Wilfredor",
+  "licenca": "CC0"
+ },
+ "brasil/minas-gerais/capa.jpg": {
+  "arquivo": "File:Ouro Preto November 2009-13.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Ouro_Preto_November_2009-13.jpg",
+  "autor": "Alvesgaspar",
+  "licenca": "CC BY-SA 3.0"
+ },
+ "brasil/bahia/capa.jpg": {
+  "arquivo": "File:Largo do Pelourinho Salvador 2019-9754 (cropped).jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Largo_do_Pelourinho_Salvador_2019-9754_(cropped).jpg",
+  "autor": "Paul R. Burley",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "brasil/parana/capa.jpg": {
+  "arquivo": "File:Iguazu-Falls-January-2013.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Iguazu-Falls-January-2013.jpg",
+  "autor": "Acediscovery",
+  "licenca": "CC BY 4.0"
+ },
+ "brasil/maranhao/capa.jpg": {
+  "arquivo": "File:Parque Nacional dos Lençóis Maranhenses Paulo Cattelan (03).jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Parque_Nacional_dos_Len%C3%A7%C3%B3is_Maranhenses_Paulo_Cattelan_(03).jpg",
+  "autor": "Paulo Cattelan",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "brasil/rio-grande-do-norte/capa.jpg": {
+  "arquivo": "File:Passeio de Buggy no Parque das Dunas de Genipabu, RN - 2.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Passeio_de_Buggy_no_Parque_das_Dunas_de_Genipabu,_RN_-_2.jpg",
+  "autor": "Jjunoo",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "estados-unidos/florida/capa.jpg": {
+  "arquivo": "File:Lifeguard stand, Miami Beach.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Lifeguard_stand,_Miami_Beach.jpg",
+  "autor": "Radomianin",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "estados-unidos/nova-york/capa.jpg": {
+  "arquivo": "File:Lower Manhattan, New York skyline from Liberty Island 2021.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Lower_Manhattan,_New_York_skyline_from_Liberty_Island_2021.jpg",
+  "autor": "Percival Kestreltail",
+  "licenca": "CC BY-SA 3.0"
+ },
+ "estados-unidos/washington/capa.jpg": {
+  "arquivo": "File:US Capitol east side.JPG",
+  "pagina": "https://commons.wikimedia.org/wiki/File:US_Capitol_east_side.JPG",
+  "autor": "Martin Falbisoner",
+  "licenca": "CC BY-SA 3.0"
+ },
+ "brasil/santa-catarina/capa.jpg": {
+  "arquivo": "File:Ponte Hercílio Luz Florianopolis-edit.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Ponte_Herc%C3%ADlio_Luz_Florianopolis-edit.jpg",
+  "autor": "Rodrigo Soldon from Rio de Janeiro, Brazil",
+  "licenca": "CC BY 2.0"
+ },
+ "china/suzhou/capa.jpg": {
+  "arquivo": "File:Gate of Pingjiang Road, Suzhou.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Gate_of_Pingjiang_Road,_Suzhou.jpg",
+  "autor": "ZhengZhou",
+  "licenca": "CC BY-SA 3.0"
+ },
+ "franca/nantes/capa.jpg": {
+  "arquivo": "File:Ile de Nantes.JPG",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Ile_de_Nantes.JPG",
+  "autor": "Jibi44",
+  "licenca": "CC BY-SA 3.0"
+ },
+ "brasil/sao-paulo/capa.jpg": {
+  "arquivo": "File:Webysther 20150427002640 - Edifícios Terraço Itália e Copan.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Webysther_20150427002640_-_Edif%C3%ADcios_Terra%C3%A7o_It%C3%A1lia_e_Copan.jpg",
+  "autor": "Webysther Nunes",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "franca/chamonix/capa.jpg": {
+  "arquivo": "File:Hôtel de ville de Chamonix-Mont-Blanc (juin 2022).JPG",
+  "pagina": "https://commons.wikimedia.org/wiki/File:H%C3%B4tel_de_ville_de_Chamonix-Mont-Blanc_(juin_2022).JPG",
+  "autor": "Florian Pépellin",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "brasil/ceara/capa.jpg": {
+  "arquivo": "File:Pedra Furada de Jericoacoara 2026.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Pedra_Furada_de_Jericoacoara_2026.jpg",
+  "autor": "Daniel BP BR",
+  "licenca": "CC0"
+ },
+ "china/shenzhen/capa.jpg": {
+  "arquivo": "File:Ping An Finance Centre Shenzhen China (36533732800).jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Ping_An_Finance_Centre_Shenzhen_China_(36533732800).jpg",
+  "autor": "Chris from Shenzhen, China",
+  "licenca": "CC BY-SA 2.0"
+ }
+}
