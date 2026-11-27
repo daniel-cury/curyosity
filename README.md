@@ -21,7 +21,13 @@ Adicione uma linha em `content/visitados.ts`:
 ```
 
 `codigo` é o código de 3 letras do mapa (ADM0_A3 do Natural Earth: BRA, USA,
-GBR, JPN…). Se o código não existir, o build avisa.
+ENG, JPN…). O Reino Unido aparece dividido: ENG, SCT, WLS e NIR. Se o código
+não existir, o build avisa.
+
+Depois de adicionar um país novo (aqui ou em `content/paises/`), rode
+`npm run mapas` para gerar o desenho dele (com as divisões internas) e a
+bandeira que aparecem na página do país. O continente da barra da home vem de
+`lib/continentes.ts`.
 
 ## Criar um país com lugares
 
@@ -41,6 +47,9 @@ GBR, JPN…). Se o código não existir, o build avisa.
 1. Crie `content/paises/<pais>/<lugar>.mdx` (o nome do arquivo vira o endereço:
    `/japao/kyoto`). O jeito mais fácil é copiar um arquivo existente.
 2. Coloque as fotos em `public/images/<pais>/<lugar>/` e use `capa: /images/<pais>/<lugar>/capa.jpg`.
+   Para o ponto vermelho no mapa do país, use `coordenadas: [lat, lng]`
+   (ex.: `[-12.97, -38.50]`) ou uma lista, se o post cobre mais de uma cidade:
+   `[[30.66, 104.07], [29.55, 103.77]]`.
 3. Enquanto escreve, deixe `rascunho: true`: o lugar aparece na roda, mas a página
    publicada mostra "História em breve". No `npm run dev` você vê o texto completo.
 4. Para publicar, apague `rascunho: true` e preencha `data`, `publicadoEm` e `resumo`.
@@ -64,6 +73,8 @@ Todo `git push` na branch `main` publica o site automaticamente
 
 - `npm run build`: gera o site estático em `out/`.
 - `npm run geo`: regenera o mapa (`public/data/mundo.json`) a partir do Natural Earth.
+- `npm run mapas`: gera o desenho de cada país visitado (`data/mapas/`) e copia as
+  bandeiras (`public/bandeiras/`).
 
 As fotos de exemplo vêm do Wikimedia Commons; autores e licenças estão nas
 legendas e em `docs/creditos-fotos-exemplo.json`.

@@ -138,15 +138,20 @@ const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v
 
 /** Limiar de movimento (px) que separa clique de arrasto. */
 const LIMIAR_ARRASTO = 6
-/** Graus por milissegundo da rotação automática (≈ 0,5°/quadro do original a 60 fps). */
-const VELOCIDADE = 0.03
+/** Graus por milissegundo da rotação automática (≈ 1 volta a cada 36 s). */
+const VELOCIDADE = 0.01
+/** Duração do pulso que marca o clique num país visitado. */
+const PULSO_MS = 700
 const ZOOM_MIN = 0.6
 const ZOOM_MAX = 4
 /** Fração do menor lado do container ocupada pelo raio do globo. */
 const RAIO = 0.42
 const RAIO_ESTREITO = 0.47
 /** Espera depois de soltar o globo até voltar a girar sozinho. */
-const RETOMAR_MS = 2500
+const RETOMAR_MS = 300
+/** Tempo (ms) para a rotação automática ganhar velocidade / frear. */
+const ACELERAR_MS = 600
+const FREAR_MS = 120
 
 export default function RotatingEarth({
   visitados = [],
@@ -259,8 +264,12 @@ export default function RotatingEarth({
     let hover: number | null = null
     let ponteiro: { x: number; y: number } | null = null
     let piscar: { i: number; t0: number } | null = null
+    /** País visitado que foi clicado: fica destacado enquanto o globo o centraliza. */
+    let selecionado: { i: number; t0: number } | null = null
     let autoRotate = !reduzido
     let retomarEm = 0
+    /** Velocidade atual da rotação automática: sobe e desce suave até VELOCIDADE ou 0. */
+    let velocidade = 0
     let ultimoQuadro = 0
     let animacao: {
       t0: number
@@ -438,6 +447,43 @@ export default function RotatingEarth({
           context.stroke()
         }
 
+        // País clicado: halo largo e difuso + contorno grosso no violeta claro,
+        // com um pulso que se expande e some logo após o clique.
+        if (selecionado) {
+          const forma = mundo.paises[selecionado.i]
+          const t = clamp((performance.now() - selecionado.t0) / PULSO_MS, 0, 1)
+          if (t < 1) sujo = true
+
+          context.beginPath()
+          path(forma)
+          context.fillStyle = cores.visitado
+          context.globalAlpha = 0.25
+          context.fill()
+
+          context.lineJoin = "round"
+          context.shadowColor = cores.visitado
+          context.shadowBlur = 24 * k
+          context.strokeStyle = cores.visitado
+          context.globalAlpha = 0.45
+          context.lineWidth = 7 * k
+          context.stroke()
+
+          if (t < 1) {
+            const e = d3.easeCubicOut(t)
+            context.globalAlpha = 0.6 * (1 - e)
+            context.lineWidth = (3 + 16 * e) * k
+            context.stroke()
+          }
+
+          context.shadowBlur = 8 * k
+          context.strokeStyle = cores.visitadoClaro
+          context.globalAlpha = 1
+          context.lineWidth = 2.6 * k
+          context.stroke()
+          context.shadowBlur = 0
+          context.shadowColor = "transparent"
+        }
+
         // Feedback de clique num país não visitado
         if (piscar) {
           const t = (performance.now() - piscar.t0) / 450
@@ -462,6 +508,25 @@ export default function RotatingEarth({
       context.stroke()
     }
 
+    /** Mouse em cima da esfera (não só do canvas, que ocupa a tela toda). */
+    const sobreGlobo = (p: { x: number; y: number }) => {
+      const [cx, cy] = centro()
+      return Math.hypot(p.x - cx, p.y - cy) <= projection.scale()
+    }
+
+    /** Atualiza `velocidade` rumo ao alvo do momento e devolve o novo valor. */
+    const velocidadeAlvo = (dt: number) => {
+      const girar =
+        autoRotate &&
+        ativos.size === 0 &&
+        !(ponteiro && ponteiroTipo === "mouse" && sobreGlobo(ponteiro)) &&
+        performance.now() >= retomarEm
+      const alvo = girar ? VELOCIDADE : 0
+      velocidade += (alvo - velocidade) * Math.min(1, dt / (girar ? ACELERAR_MS : FREAR_MS))
+      if (!girar && velocidade < 0.0002) velocidade = 0
+      return velocidade
+    }
+
     // ---- Laço de animação ---------------------------------------------------
     const timer = d3.timer((agora) => {
       const dt = ultimoQuadro ? Math.min(agora - ultimoQuadro, 64) : 16
@@ -480,13 +545,8 @@ export default function RotatingEarth({
           animacao = null
           fim()
         }
-      } else if (
-        autoRotate &&
-        ativos.size === 0 &&
-        !(ponteiro && ponteiroTipo === "mouse") &&
-        performance.now() >= retomarEm
-      ) {
-        rotation[0] += VELOCIDADE * dt
+      } else if (velocidadeAlvo(dt) > 0.00001) {
+        rotation[0] += velocidade * dt
         projection.rotate(rotation)
         sujo = true
         // Girando sob um ponteiro parado (toque recente): o país sob ele muda.
@@ -531,6 +591,9 @@ export default function RotatingEarth({
         return
       }
       autoRotate = false
+      velocidade = 0
+      selecionado = { i, t0: performance.now() }
+      sujo = true
       const [lng, lat] = centroDoPais(mundo.paises[i])
       // Caminho mais curto em longitude
       let alvoL = -lng
@@ -604,6 +667,7 @@ export default function RotatingEarth({
           definirHover(null)
         }
         if (arrasto) {
+          velocidade = 0
           const sensibilidade = 120 / projection.scale()
           rotation[0] = inicio.rot[0] + dx * sensibilidade
           rotation[1] = clamp(inicio.rot[1] - dy * sensibilidade, -90, 90)

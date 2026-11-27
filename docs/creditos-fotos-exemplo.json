@@ -334,5 +334,35 @@
   "pagina": "https://commons.wikimedia.org/wiki/File:Ping_An_Finance_Centre_Shenzhen_China_(36533732800).jpg",
   "autor": "Chris from Shenzhen, China",
   "licenca": "CC BY-SA 2.0"
+ },
+ "egito/cairo/capa.jpg": {
+  "arquivo": "File:Cairo skyline, Nile River, Egypt.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Cairo_skyline,_Nile_River,_Egypt.jpg",
+  "autor": "Vyacheslav Argenberg",
+  "licenca": "CC BY 4.0"
+ },
+ "egito/alexandria/capa.jpg": {
+  "arquivo": "File:Citadel of Qaitbay, Alexandria, Egypt.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Citadel_of_Qaitbay,_Alexandria,_Egypt.jpg",
+  "autor": "Vyacheslav Argenberg",
+  "licenca": "CC BY 2.0"
+ },
+ "filipinas/manila/capa.jpg": {
+  "arquivo": "File:Manila, Fort Santiago, Walled city of Intramuros, Philippines.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Manila,_Fort_Santiago,_Walled_city_of_Intramuros,_Philippines.jpg",
+  "autor": "Vyacheslav Argenberg",
+  "licenca": "CC BY 4.0"
+ },
+ "filipinas/dumaguete/capa.jpg": {
+  "arquivo": "File:Dumaguete Belfry park view (Perdices Street, Dumaguete, Negros Oriental; 01-19-2023).jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Dumaguete_Belfry_park_view_(Perdices_Street,_Dumaguete,_Negros_Oriental;_01-19-2023).jpg",
+  "autor": "Patrickroque01",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "filipinas/siquijor/capa.jpg": {
+  "arquivo": "File:Salagdoong Beach Siquijor-Daylight.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Salagdoong_Beach_Siquijor-Daylight.jpg",
+  "autor": "Genpasaporte2",
+  "licenca": "CC BY-SA 4.0"
  }
 }

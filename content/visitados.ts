@@ -3,7 +3,7 @@
  * Eles aparecem coloridos no globo (num tom mais fraco) e a página deles
  * mostra "Histórias em breve".
  *
- * `codigo` é o ADM0_A3 do Natural Earth (ex.: BRA, PRT, ARG, USA, GBR, JPN).
+ * `codigo` é o ADM0_A3 do Natural Earth (ex.: BRA, PRT, ARG, USA, ENG, JPN).
  * `preposicao` (opcional, padrão "em"): "na", "no", "nos"… para os textos
  * ficarem certos ("no Uruguai", "na Argentina", "em Portugal").
  *
@@ -17,15 +17,15 @@ export const visitadosSemPosts: { codigo: string; nome: string; preposicao?: str
   { codigo: "CHL", nome: "Chile", preposicao: "no" },
   { codigo: "COL", nome: "Colômbia", preposicao: "na" },
   // Ásia e Oriente Médio
-  { codigo: "PHL", nome: "Filipinas", preposicao: "nas" },
   { codigo: "SGP", nome: "Singapura" },
   { codigo: "ARE", nome: "Emirados Árabes Unidos", preposicao: "nos" },
   { codigo: "TUR", nome: "Turquia", preposicao: "na" },
   // Europa
   { codigo: "ALB", nome: "Albânia", preposicao: "na" },
   { codigo: "GRC", nome: "Grécia", preposicao: "na" },
-  // No mapa, Inglaterra, Escócia, País de Gales e Irlanda do Norte são um país só.
-  { codigo: "GBR", nome: "Reino Unido", preposicao: "no" },
+  // Reino Unido aparece dividido: ENG (Inglaterra), SCT (Escócia),
+  // WLS (País de Gales) e NIR (Irlanda do Norte).
+  { codigo: "ENG", nome: "Inglaterra", preposicao: "na" },
   { codigo: "HUN", nome: "Hungria", preposicao: "na" },
   { codigo: "MLT", nome: "Malta" },
   { codigo: "ITA", nome: "Itália", preposicao: "na" },
@@ -40,6 +40,5 @@ export const visitadosSemPosts: { codigo: string; nome: string; preposicao?: str
   { codigo: "NLD", nome: "Holanda", preposicao: "na" },
   { codigo: "MCO", nome: "Mônaco" },
   // África
-  { codigo: "EGY", nome: "Egito", preposicao: "no" },
   { codigo: "TUN", nome: "Tunísia", preposicao: "na" },
 ];

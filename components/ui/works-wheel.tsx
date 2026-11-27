@@ -40,6 +40,10 @@ export interface WorksWheelProps extends Omit<
   label?: string;
   /** Label on the card's hover affordance. Omit to drop it. @default undefined */
   action?: string;
+  /** Drawn inside the ring, above the label (Curyosity: the country map).
+      Fills a square that fits the ring's hole. With it, even one or two
+      items open on the ring, so it can be seen. */
+  center?: React.ReactNode;
 }
 
 /* Geometry. The card is measured against the stage; everything else is measured
@@ -62,14 +66,24 @@ const RING_R = 1.14; // ring radius
    makes the difference between a stack of cards and a wheel seen side on. */
 const BOW = 1.82;
 const TITLE = 0.124; // ring label and front-card title
-const INDEX = 0.04; // the index down the right-hand side
+const INDEX = 0.05; // the index down the right-hand side
 /** Items either side of the front still worth drawing. Past this a card is
     edge-on, and further round it would stack up on the vanishing point. */
 const CULL = 1.6;
 
 /** How much of a wheel-notch or a dragged pixel counts as one item. */
 const WHEEL_UNITS = 900;
+/** Mouse: pixels dragged per item. Touch uses the card height instead (see
+    `dragUnits`), so on a phone one card follows one card's worth of finger. */
 const DRAG_UNITS = 420;
+/** Touch: one item per this many front-card heights of finger travel. */
+const TOUCH_UNITS = 0.85;
+/** Release momentum: how many ms of the finger's final speed carry on. */
+const FLING = 220;
+/** Most items a single flick may carry the wheel. */
+const FLING_MAX = 4;
+/** Only the last stretch of a drag counts towards its release speed. */
+const FLING_WINDOW = 90;
 /** Pixels a pointer may travel before a press counts as a drag, not a click. */
 const DRAG_THRESHOLD = 6;
 /** With this many items or fewer the ring reads as a stray card, not a circle:
@@ -119,6 +133,7 @@ export function WorksWheel({
   items,
   label,
   action,
+  center,
   className,
   ...props
 }: WorksWheelProps) {
@@ -132,10 +147,16 @@ export function WorksWheel({
   // everything else is written to the DOM, so turning the wheel is not a render.
   const count = items.length;
   const last = Math.max(count - 1, 0);
-  const first = count <= DRUM_ONLY ? 1 : 0;
+  const first = count <= DRUM_ONLY && !center ? 1 : 0;
 
   const turn = React.useRef(first);
   const target = React.useRef(first);
+  const drag = React.useRef<number | null>(null);
+  const press = React.useRef<{ x: number; y: number; id: number; touch: boolean } | null>(null);
+  const dragged = React.useRef(false);
+  const dragging = React.useRef(false);
+  const samples = React.useRef<{ t: number; v: number }[]>([]);
+  const settling = React.useRef(0);
   const [active, setActive] = React.useState(0);
   const [stage, setStage] = React.useState<Stage>({ w: 0, h: 0 });
 
@@ -172,17 +193,21 @@ export function WorksWheel({
     const ringScale = count
       ? clamp((((2 * Math.PI * ringR) / count) * 0.82) / (cardW || 1), 0.16, RING_MAX_SCALE)
       : 1;
+    // The ring's empty middle: the cards' inner edges sit at ringR minus half
+    // a (scaled) card height. A square inscribed in that circle, less a gap.
+    const hole = Math.max(0, ringR - (ringScale * cardH) / 2) * 2 * 0.92;
     return {
       cardW,
       cardH,
       ringR,
       ringScale,
+      hole,
       drumR,
       bow: cardH * BOW,
       depth: cardH * LENS,
       // Floors keep the type legible when a phone shrinks the whole wheel.
       title: Math.max(cardH * TITLE, 22),
-      index: Math.max(cardH * INDEX, 11),
+      index: Math.max(cardH * INDEX, 13),
     };
   }, [stage, count]);
 
@@ -194,8 +219,10 @@ export function WorksWheel({
 
     const draw = () => {
       frame = requestAnimationFrame(draw);
+      // While a finger is down the wheel tracks it 1:1 - easing there is what
+      // made the drag feel like it was dragging through mud.
       const gap = target.current - turn.current;
-      if (Math.abs(gap) < 0.0005) turn.current = target.current;
+      if (Math.abs(gap) < 0.0005 || dragging.current) turn.current = target.current;
       else turn.current += gap * (reduced ? 1 : EASE);
 
       const t = turn.current;
@@ -276,10 +303,37 @@ export function WorksWheel({
     };
   }, [to, first, last]);
 
-  const drag = React.useRef<number | null>(null);
-  const press = React.useRef<{ x: number; y: number; id: number } | null>(null);
-  const dragged = React.useRef(false);
-  const settling = React.useRef(0);
+
+  const dragUnits = (touch: boolean) =>
+    touch && metrics.cardH ? metrics.cardH * TOUCH_UNITS : DRAG_UNITS;
+
+  const release = () => {
+    const wasDragging = dragging.current;
+    drag.current = null;
+    press.current = null;
+    dragging.current = false;
+    if (!wasDragging) {
+      // A tap that caught the wheel mid-spin still lets it settle on a card.
+      if (target.current > 1) to(Math.round(target.current));
+      return;
+    }
+    // Speed over the last few frames, in items per ms, carried on for FLING ms:
+    // a flick spins through several cards, a slow drag just lands where it is.
+    const pts = samples.current;
+    const now = performance.now();
+    const recent = pts.filter((p) => now - p.t < FLING_WINDOW);
+    let carry = 0;
+    if (recent.length > 1) {
+      const a = recent[0];
+      const b = recent[recent.length - 1];
+      const dt = b.t - a.t;
+      if (dt > 0) carry = clamp(((b.v - a.v) / dt) * FLING, -FLING_MAX, FLING_MAX);
+    }
+    samples.current = [];
+    const next = target.current + carry;
+    // Land on an item rather than between two (the ring, below 1, may rest).
+    to(next > 1 ? Math.round(next) : next);
+  };
 
   return (
     <section
@@ -296,12 +350,22 @@ export function WorksWheel({
         role="listbox"
         aria-label={label}
         aria-activedescendant={`works-wheel-${active}`}
-        className="focus-visible:outline-foreground absolute inset-0 cursor-grab touch-pan-x outline-none focus-visible:outline-2 focus-visible:-outline-offset-4 active:cursor-grabbing"
+        className="focus-visible:outline-foreground absolute inset-0 cursor-grab touch-none outline-none focus-visible:outline-2 focus-visible:-outline-offset-4 active:cursor-grabbing"
         style={{ perspective: `${metrics.depth}px` }}
         onPointerDown={(event) => {
+          if (!event.isPrimary) return;
           drag.current = event.clientY;
-          press.current = { x: event.clientX, y: event.clientY, id: event.pointerId };
+          press.current = {
+            x: event.clientX,
+            y: event.clientY,
+            id: event.pointerId,
+            touch: event.pointerType !== "mouse",
+          };
           dragged.current = false;
+          dragging.current = false;
+          samples.current = [];
+          // A finger landing on a spinning wheel catches it where it is.
+          target.current = turn.current;
         }}
         onPointerMove={(event) => {
           if (drag.current === null || !press.current) return;
@@ -313,22 +377,18 @@ export function WorksWheel({
               DRAG_THRESHOLD
           ) {
             dragged.current = true;
+            dragging.current = true;
             event.currentTarget.setPointerCapture(press.current.id);
           }
           if (!dragged.current) return;
-          to(target.current + (drag.current - event.clientY) / DRAG_UNITS);
+          to(target.current + (drag.current - event.clientY) / dragUnits(press.current.touch));
           drag.current = event.clientY;
+          const now = performance.now();
+          samples.current.push({ t: now, v: target.current });
+          if (samples.current.length > 12) samples.current.shift();
         }}
-        onPointerUp={() => {
-          // Land on an item rather than between two.
-          drag.current = null;
-          press.current = null;
-          if (target.current > 1) to(Math.round(target.current));
-        }}
-        onPointerCancel={() => {
-          drag.current = null;
-          press.current = null;
-        }}
+        onPointerUp={release}
+        onPointerCancel={release}
         onClickCapture={(event) => {
           // The release at the end of a drag is not a click on whatever card
           // happens to be under the pointer.
@@ -402,9 +462,19 @@ export function WorksWheel({
       <div
         ref={labelRef}
         className="pointer-events-none absolute inset-0 grid place-items-center tracking-tight"
-        style={{ fontSize: metrics.title }}
+        style={{ fontSize: center ? Math.max(metrics.title * 0.68, 17) : metrics.title }}
       >
-        {label}
+        {center ? (
+          <div
+            className="flex flex-col items-center justify-center gap-[0.6em]"
+            style={{ width: metrics.hole, height: metrics.hole }}
+          >
+            <div className="min-h-0 w-[78%] flex-1 [&>svg]:size-full">{center}</div>
+            {label ? <span className="font-medium">{label}</span> : null}
+          </div>
+        ) : (
+          label
+        )}
       </div>
       <div
         ref={titleRef}

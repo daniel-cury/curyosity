@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "geo": "node scripts/geo.mjs",
+    "mapas": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/mapas.mjs",
     "dev:next": "next dev"
   },
   "dependencies": {
@@ -38,6 +39,7 @@
     "@types/topojson-simplify": "^3.0.3",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
+    "flag-icons": "^7.6.0",
     "tailwindcss": "4.3.3",
     "topojson-server": "^3.0.1",
     "topojson-simplify": "^3.0.3",

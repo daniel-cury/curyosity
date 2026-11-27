@@ -2,7 +2,7 @@
 // em TopoJSON + os pontos do halftone já calculados por país.
 //
 // Rodar uma vez (ou quando quiser regenerar):  npm run geo
-// Uso offline: node scripts/geo.mjs caminho/para/ne_50m_admin_0_countries.json
+// Uso offline: node scripts/geo.mjs ne_50m_admin_0_countries.json ne_50m_admin_0_map_units.json
 import { readFile, writeFile } from "node:fs/promises";
 import { geoArea, geoBounds, geoCentroid, geoContains } from "d3-geo";
 import { topology } from "topojson-server";
@@ -11,6 +11,8 @@ import { feature, quantize } from "topojson-client";
 
 const FONTE =
   "https://raw.githubusercontent.com/martynafford/natural-earth-geojson/master/50m/cultural/ne_50m_admin_0_countries.json";
+const FONTE_UNIDADES =
+  "https://raw.githubusercontent.com/martynafford/natural-earth-geojson/master/50m/cultural/ne_50m_admin_0_map_units.json";
 const SAIDA = new URL("../public/data/mundo.json", import.meta.url);
 
 /** Espaçamento dos pontos, em graus de latitude. */
@@ -45,11 +47,18 @@ const SEPARAR = {
   ],
 };
 
-async function carregar() {
-  const arquivo = process.argv[2];
+/**
+ * Países que o mapa mostra subdivididos, com as "map units" do Natural Earth
+ * (mesma base, mesma escala). Código GU_A3 → nome em português.
+ */
+const SUBDIVIDIR = {
+  GBR: { ENG: "Inglaterra", SCT: "Escócia", WLS: "País de Gales", NIR: "Irlanda do Norte" },
+};
+
+async function carregar(arquivo, url) {
   if (arquivo) return JSON.parse(await readFile(arquivo, "utf8"));
-  const res = await fetch(FONTE);
-  if (!res.ok) throw new Error(`Falha ao baixar ${FONTE}: ${res.status}`);
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`Falha ao baixar ${url}: ${res.status}`);
   return res.json();
 }
 
@@ -103,11 +112,28 @@ function separarTerritorios(f) {
   ];
 }
 
-const bruto = await carregar();
+const bruto = await carregar(process.argv[2], FONTE);
+const unidades = await carregar(process.argv[3], FONTE_UNIDADES);
+
+/** Troca o país pelas suas partes (ex.: Reino Unido → Inglaterra, Escócia…). */
+function subdividir(f) {
+  const partes = SUBDIVIDIR[f.properties.ADM0_A3];
+  if (!partes) return null;
+  const achadas = unidades.features.filter((u) => partes[u.properties.GU_A3]);
+  if (achadas.length !== Object.keys(partes).length) {
+    throw new Error(`map units de ${f.properties.ADM0_A3} incompletas`);
+  }
+  return achadas.map((u) => ({
+    type: "Feature",
+    properties: { a3: u.properties.GU_A3, nome: partes[u.properties.GU_A3] },
+    geometry: rebobinar(u.geometry),
+  }));
+}
+
 const paises = {
   type: "FeatureCollection",
   features: bruto.features.flatMap((f) =>
-    separarTerritorios({
+    subdividir(f) ?? separarTerritorios({
       type: "Feature",
       properties: { a3: f.properties.ADM0_A3, nome: nomePt(f.properties) },
       geometry: rebobinar(f.geometry),

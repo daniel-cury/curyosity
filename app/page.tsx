@@ -1,5 +1,5 @@
 import { GloboHome } from "@/components/site/globo-home";
-import { ListaPaises } from "@/components/site/lista-paises";
+import { BarraContinentes } from "@/components/site/barra-continentes";
 import { paisesNoGlobo, totalDeLugares } from "@/lib/conteudo";
 
 export default function Home() {
@@ -11,14 +11,19 @@ export default function Home() {
       <h1 className="sr-only">Curyosity: mapa das minhas viagens</h1>
       <GloboHome visitados={paises} />
 
-      <header className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between p-5 sm:p-8">
+      {/* Celular/tablet: título e contagem numa linha, continentes embaixo.
+          Desktop: os três numa linha só, com a barra no centro. */}
+      <header className="pointer-events-none absolute inset-x-0 top-0 grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 gap-y-4 p-5 sm:p-8 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
         <div>
           <p className="text-2xl font-semibold tracking-tighter sm:text-3xl" aria-hidden="true">
             Curyosity
           </p>
           <p className="text-muted-foreground mt-1 text-sm">Diário de viagens de Daniel Cury</p>
         </div>
-        <p className="text-muted-foreground text-right font-mono text-xs tracking-wider whitespace-nowrap uppercase">
+        <div className="pointer-events-auto col-span-2 row-start-2 justify-self-center lg:col-span-1 lg:col-start-2 lg:row-start-1">
+          <BarraContinentes paises={paises} />
+        </div>
+        <p className="text-muted-foreground justify-self-end text-right font-mono text-xs tracking-wider whitespace-nowrap uppercase">
           <span className="text-visited">{paises.length}</span>{" "}
           {paises.length === 1 ? "país" : "países"} · <span className="text-foreground">{lugares}</span>{" "}
           {lugares === 1 ? "lugar" : "lugares"}
@@ -33,9 +38,6 @@ export default function Home() {
         <p className="text-muted-foreground text-xs sm:hidden">
           Toque num país <span className="text-visited">colorido</span>
         </p>
-        <div className="pointer-events-auto">
-          <ListaPaises paises={paises} />
-        </div>
       </footer>
     </main>
   );

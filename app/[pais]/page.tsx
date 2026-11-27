@@ -3,10 +3,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 
+import { MapaPais } from "@/components/site/mapa-pais";
 import { WorksWheel } from "@/components/ui/works-wheel";
 import { comBase } from "@/lib/caminho";
 import { getPais, todosOsPaises } from "@/lib/conteudo";
 import { periodo } from "@/lib/datas";
+import { bandeiraDe } from "@/lib/mapas";
 
 export const dynamicParams = false;
 
@@ -43,6 +45,13 @@ export default async function PaisPage(props: PageProps<"/[pais]">) {
     datas.length ? periodo(datas[0], datas[datas.length - 1]) : null,
   ].filter(Boolean);
 
+  const bandeira = bandeiraDe(pais.codigo);
+  // "no Brasil" → "do Brasil", "na França" → "da França", "em Portugal" → "de Portugal"
+  const deNome = pais.emNome.replace(/^em /, "de ").replace(/^n(as?|os?) /, "d$1 ");
+  const pontos = pais.lugares.flatMap((l) =>
+    l.pontos.map((coordenadas) => ({ nome: l.titulo, coordenadas })),
+  );
+
   return (
     <main className="relative h-dvh w-full overflow-hidden">
       {pais.temPosts ? (
@@ -54,12 +63,14 @@ export default async function PaisPage(props: PageProps<"/[pais]">) {
             href: `/${pais.slug}/${l.slug}`,
           }))}
           label={pais.nome}
+          center={<MapaPais codigo={pais.codigo} pontos={pontos} />}
           action="Ler"
           className="absolute inset-0"
         />
       ) : (
         <div className="absolute inset-0 grid place-items-center p-8 text-center">
           <div>
+            <MapaPais codigo={pais.codigo} className="mx-auto mb-8 size-48 sm:size-64" />
             <p className="text-5xl font-semibold tracking-tighter sm:text-7xl">{pais.nome}</p>
             <p className="text-visited mt-5 font-mono text-xs tracking-[0.3em] uppercase">
               Histórias em breve
@@ -92,6 +103,15 @@ export default async function PaisPage(props: PageProps<"/[pais]">) {
           <span className="hidden sm:inline">Role ou arraste para girar · clique num card para ler</span>
           <span className="sm:hidden">Arraste para girar · toque num card para ler</span>
         </p>
+      ) : null}
+
+      {bandeira ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={comBase(bandeira)}
+          alt={`Bandeira ${deNome}`}
+          className="ring-foreground/15 pointer-events-none absolute right-5 bottom-5 z-10 h-7 w-auto rounded-[3px] ring-1 sm:right-8 sm:bottom-8 sm:h-9"
+        />
       ) : null}
     </main>
   );

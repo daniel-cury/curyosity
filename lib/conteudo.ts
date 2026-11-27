@@ -5,6 +5,7 @@ import path from "node:path";
 import matter from "gray-matter";
 
 import { visitadosSemPosts } from "@/content/visitados";
+import { continenteDe, type Continente } from "@/lib/continentes";
 import { slugify } from "@/lib/slug";
 
 const RAIZ = path.join(process.cwd(), "content", "paises");
@@ -33,6 +34,8 @@ export type Lugar = {
   rascunho: boolean;
   destaques: Destaque[];
   tags: string[];
+  /** Pontos no mapa do país, como [lng, lat] (no frontmatter: `coordenadas: [lat, lng]` ou uma lista). */
+  pontos: [number, number][];
   ordem?: number;
   /** Corpo MDX, sem o frontmatter */
   corpo: string;
@@ -58,6 +61,7 @@ export type PaisNoGlobo = {
   slug: string;
   nome: string;
   lugares: number;
+  continente: Continente;
 };
 
 class ErroConteudo extends Error {
@@ -102,6 +106,20 @@ function tempoDeLeitura(corpo: string) {
   return Math.max(1, Math.round(palavras / 200));
 }
 
+/** `coordenadas: [-12.97, -38.5]` ou `[[30.66, 104.07], [29.55, 103.77]]` (lat, lng). */
+function lerCoordenadas(v: unknown, arquivo: string): [number, number][] {
+  if (v == null) return [];
+  const lista = Array.isArray(v) && typeof v[0] === "number" ? [v] : v;
+  if (!Array.isArray(lista)) throw new ErroConteudo(arquivo, `"coordenadas" deve ser [lat, lng]`);
+  return lista.map((c) => {
+    const [lat, lng] = Array.isArray(c) ? c : [];
+    if (typeof lat !== "number" || typeof lng !== "number" || Math.abs(lat) > 90 || Math.abs(lng) > 180) {
+      throw new ErroConteudo(arquivo, `"coordenadas" deve ser [lat, lng], ex.: [-12.97, -38.5]`);
+    }
+    return [lng, lat] as [number, number];
+  });
+}
+
 function lerLugar(arquivo: string, pais: string): Lugar {
   const { data: fm, content } = matter(fs.readFileSync(arquivo, "utf8"));
   const rascunho = fm.rascunho === true;
@@ -130,6 +148,7 @@ function lerLugar(arquivo: string, pais: string): Lugar {
     rascunho,
     destaques,
     tags: Array.isArray(fm.tags) ? fm.tags.map(String) : [],
+    pontos: lerCoordenadas(fm.coordenadas, arquivo),
     ordem: typeof fm.ordem === "number" ? fm.ordem : undefined,
     corpo: content,
     tempoLeitura: tempoDeLeitura(content),
@@ -230,12 +249,13 @@ export function getLugar(pais: string, lugar: string): Lugar | undefined {
 }
 
 export function paisesNoGlobo(): PaisNoGlobo[] {
-  return todosOsPaises().map(({ codigo, slug, nome, lugares }) => ({
-    codigo,
-    slug,
-    nome,
-    lugares: lugares.length,
-  }));
+  return todosOsPaises().map(({ codigo, slug, nome, lugares }) => {
+    const continente = continenteDe(codigo);
+    if (!continente) {
+      throw new Error(`[conteúdo] país ${codigo} sem continente: adicione em lib/continentes.ts`);
+    }
+    return { codigo, slug, nome, lugares: lugares.length, continente };
+  });
 }
 
 export function totalDeLugares(): number {
