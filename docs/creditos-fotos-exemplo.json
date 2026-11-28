@@ -364,5 +364,17 @@
   "pagina": "https://commons.wikimedia.org/wiki/File:Salagdoong_Beach_Siquijor-Daylight.jpg",
   "autor": "Genpasaporte2",
   "licenca": "CC BY-SA 4.0"
+ },
+ "colombia/bogota/capa.jpg": {
+  "arquivo": "File:2018 Bogotá carrera 4 con calle 8 - La Candelaria.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:2018_Bogotá_carrera_4_con_calle_8_-_La_Candelaria.jpg",
+  "autor": "Felipe Restrepo Acosta",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "colombia/cartagena/capa.jpg": {
+  "arquivo": "File:Sunset-cartagena-tower-dewired.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Sunset-cartagena-tower-dewired.jpg",
+  "autor": "Igvir Ramirez",
+  "licenca": "CC BY-SA 2.0"
  }
 }

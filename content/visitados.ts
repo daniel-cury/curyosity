@@ -15,7 +15,6 @@ export const visitadosSemPosts: { codigo: string; nome: string; preposicao?: str
   { codigo: "ARG", nome: "Argentina", preposicao: "na" },
   { codigo: "URY", nome: "Uruguai", preposicao: "no" },
   { codigo: "CHL", nome: "Chile", preposicao: "no" },
-  { codigo: "COL", nome: "Colômbia", preposicao: "na" },
   // Ásia e Oriente Médio
   { codigo: "SGP", nome: "Singapura" },
   { codigo: "ARE", nome: "Emirados Árabes Unidos", preposicao: "nos" },

@@ -23,7 +23,9 @@ export default function Home() {
           <p className="text-2xl font-semibold tracking-tighter sm:text-3xl" aria-hidden="true">
             Curyosity
           </p>
-          <p className="text-muted-foreground mt-1 text-sm">Diário de viagens de Daniel Cury</p>
+          <p className="text-muted-foreground mt-1 text-sm whitespace-nowrap">
+            Minhas viagens <span className="text-foreground/70">~Daniel Cury</span>
+          </p>
         </div>
         <div className="pointer-events-auto col-span-2 row-start-2 justify-self-center lg:col-span-1 lg:col-start-2 lg:row-start-1">
           <BarraContinentes paises={paises} />
