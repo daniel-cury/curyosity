@@ -77,11 +77,17 @@ const WHEEL_UNITS = 900;
     `dragUnits`), so on a phone one card follows one card's worth of finger. */
 const DRAG_UNITS = 420;
 /** Touch: one item per this many front-card heights of finger travel. */
-const TOUCH_UNITS = 0.85;
+const TOUCH_UNITS = 1.3;
+/** Detent: how hard each card "holds" the finger before letting go to the
+    next (0 = smooth, just under 1 = very notchy). See `detent`. */
+const NOTCH = 0.75;
+/** Haptic tick (ms) when a drag carries a new card to the front. Android
+    only - iOS Safari ignores navigator.vibrate. */
+const TICK_MS = 8;
 /** Release momentum: how many ms of the finger's final speed carry on. */
-const FLING = 220;
+const FLING = 110;
 /** Most items a single flick may carry the wheel. */
-const FLING_MAX = 4;
+const FLING_MAX = 2;
 /** Only the last stretch of a drag counts towards its release speed. */
 const FLING_WINDOW = 90;
 /** Pixels a pointer may travel before a press counts as a drag, not a click. */
@@ -96,6 +102,16 @@ const RING_MAX_SCALE = 0.5;
 const SETTLE = 140;
 /** Fraction of the remaining distance closed each frame. 1 = no smoothing. */
 const EASE = 0.12;
+
+/** Maps a raw drag position onto the drum with a notch at every card: the
+    wheel moves slowly near a card (it resists leaving) and quickly between
+    two, like a ratchet. Monotonic as long as NOTCH < 1. */
+const detent = (x: number) => {
+  if (x <= 1) return x;
+  const n = Math.floor(x);
+  const f = x - n;
+  return n + f - (NOTCH * Math.sin(2 * Math.PI * f)) / (2 * Math.PI);
+};
 
 const clamp = (v: number, lo: number, hi: number) =>
   Math.min(hi, Math.max(lo, v));
@@ -156,6 +172,10 @@ export function WorksWheel({
   const dragged = React.useRef(false);
   const dragging = React.useRef(false);
   const samples = React.useRef<{ t: number; v: number }[]>([]);
+  /** Finger position before the detent curve; `target` is the curved one. */
+  const raw = React.useRef(first);
+  /** Card at the front during this drag, to tick when it changes. */
+  const tick = React.useRef(0);
   const settling = React.useRef(0);
   const [active, setActive] = React.useState(0);
   const [stage, setStage] = React.useState<Stage>({ w: 0, h: 0 });
@@ -319,7 +339,7 @@ export function WorksWheel({
     }
     // Speed over the last few frames, in items per ms, carried on for FLING ms:
     // a flick spins through several cards, a slow drag just lands where it is.
-    const pts = samples.current;
+    const pts = samples.current; // raw positions, so the notches don't skew the speed
     const now = performance.now();
     const recent = pts.filter((p) => now - p.t < FLING_WINDOW);
     let carry = 0;
@@ -330,7 +350,7 @@ export function WorksWheel({
       if (dt > 0) carry = clamp(((b.v - a.v) / dt) * FLING, -FLING_MAX, FLING_MAX);
     }
     samples.current = [];
-    const next = target.current + carry;
+    const next = raw.current + carry;
     // Land on an item rather than between two (the ring, below 1, may rest).
     to(next > 1 ? Math.round(next) : next);
   };
@@ -366,6 +386,8 @@ export function WorksWheel({
           samples.current = [];
           // A finger landing on a spinning wheel catches it where it is.
           target.current = turn.current;
+          raw.current = turn.current;
+          tick.current = Math.round(turn.current);
         }}
         onPointerMove={(event) => {
           if (drag.current === null || !press.current) return;
@@ -381,10 +403,20 @@ export function WorksWheel({
             event.currentTarget.setPointerCapture(press.current.id);
           }
           if (!dragged.current) return;
-          to(target.current + (drag.current - event.clientY) / dragUnits(press.current.touch));
+          raw.current = clamp(
+            raw.current + (drag.current - event.clientY) / dragUnits(press.current.touch),
+            first,
+            last + 1,
+          );
+          to(detent(raw.current));
           drag.current = event.clientY;
+          const front = Math.round(target.current);
+          if (front !== tick.current) {
+            tick.current = front;
+            if (press.current.touch && front >= 1) navigator.vibrate?.(TICK_MS);
+          }
           const now = performance.now();
-          samples.current.push({ t: now, v: target.current });
+          samples.current.push({ t: now, v: raw.current });
           if (samples.current.length > 12) samples.current.shift();
         }}
         onPointerUp={release}

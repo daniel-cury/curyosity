@@ -7,13 +7,18 @@ export default function Home() {
   const lugares = totalDeLugares();
 
   return (
-    <main className="relative h-dvh w-full overflow-hidden">
+    // Celular/tablet: o cabeçalho ocupa o topo e o globo fica no espaço que
+    // sobra embaixo dele, sem se sobreporem. Desktop: o globo ocupa a tela
+    // toda e o cabeçalho flutua por cima.
+    <main className="relative flex h-dvh w-full flex-col overflow-hidden">
       <h1 className="sr-only">Curyosity: mapa das minhas viagens</h1>
-      <GloboHome visitados={paises} />
+      <div className="relative min-h-0 flex-1 lg:absolute lg:inset-0">
+        <GloboHome visitados={paises} />
+      </div>
 
       {/* Celular/tablet: título e contagem numa linha, continentes embaixo.
           Desktop: os três numa linha só, com a barra no centro. */}
-      <header className="pointer-events-none absolute inset-x-0 top-0 grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 gap-y-4 p-5 sm:p-8 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
+      <header className="pointer-events-none relative z-10 order-first grid lg:absolute lg:inset-x-0 lg:top-0 grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 gap-y-4 p-5 sm:p-8 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
         <div>
           <p className="text-2xl font-semibold tracking-tighter sm:text-3xl" aria-hidden="true">
             Curyosity
