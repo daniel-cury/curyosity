@@ -12,7 +12,7 @@ export default function Home() {
     // toda e o cabeçalho flutua por cima.
     <main className="relative flex h-dvh w-full flex-col overflow-hidden">
       <h1 className="sr-only">Curyosity: mapa das minhas viagens</h1>
-      <div className="relative min-h-0 flex-1 lg:absolute lg:inset-0">
+      <div className="relative mb-12 min-h-0 flex-1 lg:absolute lg:inset-0 lg:mb-0">
         <GloboHome visitados={paises} />
       </div>
 
@@ -35,7 +35,7 @@ export default function Home() {
         </p>
       </header>
 
-      <footer className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 sm:p-8">
+      <footer className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 px-5 pt-5 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:p-8">
         <p className="text-muted-foreground hidden text-xs sm:block">
           Arraste para girar · role para dar zoom · clique num país{" "}
           <span className="text-visited">colorido</span>

@@ -18,6 +18,7 @@ import * as React from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
+import { tique } from "@/lib/haptico";
 import { cn } from "@/lib/utils";
 
 export interface WorksWheelItem {
@@ -81,8 +82,8 @@ const TOUCH_UNITS = 1.3;
 /** Detent: how hard each card "holds" the finger before letting go to the
     next (0 = smooth, just under 1 = very notchy). See `detent`. */
 const NOTCH = 0.75;
-/** Haptic tick (ms) when a drag carries a new card to the front. Android
-    only - iOS Safari ignores navigator.vibrate. */
+/** Haptic tick (ms) when a drag carries a new card to the front: vibrate on
+    Android, the system switch haptic on iPhone (iOS 18+). See lib/haptico. */
 const TICK_MS = 8;
 /** Release momentum: how many ms of the finger's final speed carry on. */
 const FLING = 110;
@@ -413,7 +414,7 @@ export function WorksWheel({
           const front = Math.round(target.current);
           if (front !== tick.current) {
             tick.current = front;
-            if (press.current.touch && front >= 1) navigator.vibrate?.(TICK_MS);
+            if (press.current.touch && front >= 1) tique(TICK_MS);
           }
           const now = performance.now();
           samples.current.push({ t: now, v: raw.current });
