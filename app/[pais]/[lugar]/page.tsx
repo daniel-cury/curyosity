@@ -5,6 +5,7 @@ import { compileMDX } from "next-mdx-remote/rsc";
 import { ArrowLeft } from "lucide-react";
 
 import { componentesMdx } from "@/components/post/mdx";
+import { temAfiliado } from "@/lib/afiliados";
 import { comBase } from "@/lib/caminho";
 import { getLugar, getPais, sobreVisivel, todosOsPaises } from "@/lib/conteudo";
 import { dataCompleta, mesAno } from "@/lib/datas";
@@ -134,6 +135,14 @@ export default async function LugarPage(props: PageProps<"/[pais]/[lugar]">) {
           {content}
         </article>
       )}
+
+      {!emBreve && temAfiliado(lugar.corpo) ? (
+        <p className="text-muted-foreground mx-auto mt-16 max-w-[73ch] text-[0.8rem] leading-relaxed">
+          Alguns links deste post são de afiliado: se você reservar ou comprar por eles, eu
+          ganho uma pequena comissão, sem nenhum custo extra para você. Só indico o que usei
+          ou recomendaria a um amigo.
+        </p>
+      ) : null}
 
       <footer className="border-border mx-auto mt-20 flex max-w-[68ch] flex-wrap gap-x-6 gap-y-3 border-t pt-8 text-sm">
         <Link href={`/${pais.slug}`} className="hover:text-visited transition-colors">

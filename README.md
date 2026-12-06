@@ -68,7 +68,21 @@ Componentes que você pode usar no texto:
 <ParDeFotos a="/images/.../1.jpg" b="/images/.../2.jpg" legenda="..." />
 <Citacao>Uma frase em destaque.</Citacao>
 <Dica titulo="Minha opinião sincera">Texto da caixa.</Dica>
+<Reserva href="https://..." titulo="Hotel X" tipo="Onde fiquei" botao="Ver preços">
+  Por que recomendo, em uma ou duas frases.
+</Reserva>
 ```
+
+### Links de afiliado (Travelpayouts)
+
+- Link comum no texto: `[Klook](https://www.klook.com/...)`. O script Drive da
+  Travelpayouts (em `app/layout.tsx`) converte sozinho os links das marcas que você
+  ativou no painel. Também dá para colar um link gerado no painel (`tp.media/...`).
+- `<Reserva>` (acima) é o cartão com botão, para destacar uma recomendação.
+- Links para os domínios de `lib/afiliados.ts` ganham `rel="sponsored"` e fazem o post
+  mostrar, no fim, o aviso "Alguns links deste post são de afiliado". Se usar uma
+  marca que não está na lista, adicione o domínio lá.
+- Links externos comuns abrem em nova aba; links internos (`/china/pequim`) não.
 
 ## Publicar
 

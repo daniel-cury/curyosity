@@ -1,6 +1,9 @@
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import { isValidElement } from "react";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 
+import { ehAfiliado } from "@/lib/afiliados";
 import { comBase } from "@/lib/caminho";
 import { slugify } from "@/lib/slug";
 import { cn } from "@/lib/utils";
@@ -110,6 +113,81 @@ export function Dica({ children, titulo = "Dica" }: { children: ReactNode; titul
   );
 }
 
+/** Link no texto: interno usa o roteador; externo abre em nova aba;
+    afiliado ganha rel="sponsored" (exigência do Google para links pagos). */
+function A({ href = "", children, ...props }: ComponentPropsWithoutRef<"a">) {
+  const classe =
+    "text-foreground decoration-visited/60 hover:decoration-visited underline decoration-1 underline-offset-[0.2em] transition-colors";
+  if (href.startsWith("/") && !href.startsWith("//")) {
+    return (
+      <Link href={href} className={classe}>
+        {children}
+      </Link>
+    );
+  }
+  if (href.startsWith("#")) {
+    return (
+      <a href={href} className={classe} {...props}>
+        {children}
+      </a>
+    );
+  }
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel={ehAfiliado(href) ? "sponsored nofollow noopener" : "noopener"}
+      className={classe}
+      {...props}
+    >
+      {children}
+    </a>
+  );
+}
+
+/**
+ * Recomendação com botão (hotel, passeio, chip…). Ex.:
+ * <Reserva href="https://..." titulo="Hotel X" tipo="Onde fiquei" botao="Ver preços">
+ *   Texto curto explicando por que recomendo.
+ * </Reserva>
+ */
+export function Reserva({
+  href,
+  titulo,
+  tipo = "Recomendo",
+  botao = "Ver preços",
+  children,
+}: {
+  href: string;
+  titulo: string;
+  tipo?: string;
+  botao?: string;
+  children?: ReactNode;
+}) {
+  return (
+    <aside className="border-border bg-card my-10 flex flex-col gap-4 rounded-xl border p-6 sm:flex-row sm:items-center sm:gap-6 sm:p-7">
+      <div className="min-w-0 flex-1">
+        <p className="text-visited font-mono text-xs tracking-widest uppercase">{tipo}</p>
+        <p className="mt-2 text-lg leading-snug font-semibold tracking-tight">{titulo}</p>
+        {children ? (
+          <div className="text-muted-foreground mt-2 text-[0.95rem] leading-relaxed [&_p]:my-0 [&_p+p]:mt-2">
+            {children}
+          </div>
+        ) : null}
+      </div>
+      <a
+        href={href}
+        target="_blank"
+        rel="sponsored nofollow noopener"
+        className="bg-foreground text-background hover:bg-visited focus-visible:outline-visited inline-flex shrink-0 items-center justify-center gap-1.5 self-start rounded-full px-5 py-2.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 sm:self-center"
+      >
+        {botao}
+        <ArrowUpRight className="size-4" aria-hidden="true" />
+      </a>
+    </aside>
+  );
+}
+
 function textoDe(no: ReactNode): string {
   if (typeof no === "string" || typeof no === "number") return String(no);
   if (Array.isArray(no)) return no.map(textoDe).join("");
@@ -132,5 +210,7 @@ export const componentesMdx = {
   ParDeFotos,
   Citacao,
   Dica,
+  Reserva,
+  a: A,
   h2: H2,
 };
