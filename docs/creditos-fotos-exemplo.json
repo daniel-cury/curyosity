@@ -480,10 +480,10 @@
   "licenca": "CC BY 2.0"
  },
  "uruguai/sobre/capa.jpg": {
-  "arquivo": "File:Casapueblo (8452841167).jpg",
-  "pagina": "https://commons.wikimedia.org/wiki/File:Casapueblo_(8452841167).jpg",
-  "autor": "Davi Sanchez",
-  "licenca": "CC BY 2.0"
+  "arquivo": "File:Casapueblo (172031347).jpeg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Casapueblo_(172031347).jpeg",
+  "autor": "Marcelo Campi",
+  "licenca": "CC BY-SA 3.0"
  },
  "filipinas/sobre/capa.jpg": {
   "arquivo": "File:Banaue Philippines Batad-Rice-Terraces-02.jpg",
@@ -492,16 +492,16 @@
   "licenca": "CC BY-SA 4.0"
  },
  "monaco/sobre/capa.jpg": {
-  "arquivo": "File:Casino de Montecarlo, Mónaco, 2016-06-23, DD 06.jpg",
-  "pagina": "https://commons.wikimedia.org/wiki/File:Casino_de_Montecarlo,_M%C3%B3naco,_2016-06-23,_DD_06.jpg",
-  "autor": "Diego Delso",
+  "arquivo": "File:Monaco Port Hercule 25.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Monaco_Port_Hercule_25.jpg",
+  "autor": "Zairon",
   "licenca": "CC BY-SA 4.0"
  },
  "tunisia/sobre/capa.jpg": {
-  "arquivo": "File:Gulf of Tunis in golden hour from SidiBoussaid Hill.jpg",
-  "pagina": "https://commons.wikimedia.org/wiki/File:Gulf_of_Tunis_in_golden_hour_from_SidiBoussaid_Hill.jpg",
-  "autor": "IssamBarhoumi",
-  "licenca": "CC BY-SA 4.0"
+  "arquivo": "File:Streets of Sidi Bou Said. Northern Tunisia, Mediterranean Sea, Northern Africa.Streets of Sidi Bou Said. Northern Tunisia, Mediterranean Sea, Northern Africa.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Streets_of_Sidi_Bou_Said._Northern_Tunisia,_Mediterranean_Sea,_Northern_Africa.Streets_of_Sidi_Bou_Said._Northern_Tunisia,_Mediterranean_Sea,_Northern_Africa.jpg",
+  "autor": "Mstyslav Chernov",
+  "licenca": "CC BY-SA 3.0"
  },
  "inglaterra/sobre/capa.jpg": {
   "arquivo": "File:Palace of Westminster from the dome on Methodist Central Hall.jpg",
@@ -552,9 +552,9 @@
   "licenca": "CC BY-SA 4.0"
  },
  "republica-tcheca/sobre/capa.jpg": {
-  "arquivo": "File:Prague skyline at dawn.jpg",
-  "pagina": "https://commons.wikimedia.org/wiki/File:Prague_skyline_at_dawn.jpg",
-  "autor": "Petar Milošević",
+  "arquivo": "File:North view of Charles Bridge from Mánesův most, Prague 20160808 1.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:North_view_of_Charles_Bridge_from_M%C3%A1nes%C5%AFv_most,_Prague_20160808_1.jpg",
+  "autor": "DXR",
   "licenca": "CC BY-SA 4.0"
  },
  "eslovaquia/sobre/capa.jpg": {
@@ -580,5 +580,11 @@
   "pagina": "https://commons.wikimedia.org/wiki/File:Brazilian_National_Congress.jpg",
   "autor": "Eurico Zimbres",
   "licenca": "CC BY-SA 2.5"
+ },
+ "vaticano/sobre/capa.jpg": {
+  "arquivo": "File:Basilica Sancti Petri blue hour.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Basilica_Sancti_Petri_blue_hour.jpg",
+  "autor": "Jebulon",
+  "licenca": "CC0"
  }
 }
