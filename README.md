@@ -42,6 +42,12 @@ bandeira que aparecem na página do país. O continente da barra da home vem de
    ---
    ```
 
+3. (Opcional) Crie `_sobre.mdx`: o post geral do país (quantas vezes fui, apps,
+   visto, moeda…). Ele vira o **primeiro card** da roda, no endereço `/japao/sobre`,
+   mas não conta como lugar nem aparece no mapa. Aceita os mesmos campos de um
+   lugar; `titulo` (padrão "Sobre o Japão") e `capa` (padrão: a capa do primeiro
+   lugar) são opcionais. Com `rascunho: true`, só aparece no `npm run dev`.
+
 ## Escrever um lugar (post)
 
 1. Crie `content/paises/<pais>/<lugar>.mdx` (o nome do arquivo vira o endereço:

@@ -6,7 +6,7 @@ import { ArrowLeft } from "lucide-react";
 import { MapaPais } from "@/components/site/mapa-pais";
 import { WorksWheel } from "@/components/ui/works-wheel";
 import { comBase } from "@/lib/caminho";
-import { getPais, todosOsPaises } from "@/lib/conteudo";
+import { getPais, sobreVisivel, todosOsPaises } from "@/lib/conteudo";
 import { periodo } from "@/lib/datas";
 import { bandeiraDe } from "@/lib/mapas";
 
@@ -48,15 +48,17 @@ export default async function PaisPage(props: PageProps<"/[pais]">) {
   const bandeira = bandeiraDe(pais.codigo);
   // "no Brasil" → "do Brasil", "na França" → "da França", "em Portugal" → "de Portugal"
   const deNome = pais.emNome.replace(/^em /, "de ").replace(/^n(as?|os?) /, "d$1 ");
+  // O post geral (se houver) vem primeiro na roda; não conta como lugar nem vai ao mapa.
+  const cards = [sobreVisivel(pais), ...pais.lugares].filter((l) => l !== undefined);
   const pontos = pais.lugares.flatMap((l) =>
     l.pontos.map((coordenadas) => ({ nome: l.titulo, coordenadas })),
   );
 
   return (
     <main className="relative h-dvh w-full overflow-hidden">
-      {pais.temPosts ? (
+      {cards.length ? (
         <WorksWheel
-          items={pais.lugares.map((l) => ({
+          items={cards.map((l) => ({
             slug: l.slug,
             title: l.titulo,
             image: comBase(l.capa),
@@ -98,7 +100,7 @@ export default async function PaisPage(props: PageProps<"/[pais]">) {
         </h1>
       </header>
 
-      {pais.temPosts ? (
+      {cards.length > 1 ? (
         <p className="text-muted-foreground pointer-events-none absolute bottom-5 left-5 z-10 text-xs sm:bottom-8 sm:left-8">
           <span className="hidden sm:inline">Role ou arraste para girar · clique num card para ler</span>
           <span className="sm:hidden">Arraste para girar · toque num card para ler</span>

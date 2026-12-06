@@ -71,13 +71,13 @@
   "autor": "Balon Greyjoy",
   "licenca": "CC0"
  },
- "china/xangai/capa.jpg": {
+ "china/shanghai/capa.jpg": {
   "arquivo": "File:The Bund at night, Shanghai, Aug 10 2023.jpg",
   "pagina": "https://commons.wikimedia.org/wiki/File:The_Bund_at_night,_Shanghai,_Aug_10_2023.jpg",
   "autor": "A Chinese ID",
   "licenca": "CC BY-SA 4.0"
  },
- "china/xangai/yuyuan.jpg": {
+ "china/shanghai/yuyuan.jpg": {
   "arquivo": "File:Shanghai - Yu Garden - 0035.jpg",
   "pagina": "https://commons.wikimedia.org/wiki/File:Shanghai_-_Yu_Garden_-_0035.jpg",
   "autor": "Stefan Fussan",
@@ -382,5 +382,203 @@
   "pagina": "https://commons.wikimedia.org/wiki/File:Zhangjiajie_National_Forest_Park_张家界国家森林公园,_Hunan,_2023_(52669865292).jpg",
   "autor": "JL Cogburn",
   "licenca": "CC BY-SA 2.0"
+ },
+ "china/sobre/capa.jpg": {
+  "arquivo": "File:Great Wall of China July 2006.JPG",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Great_Wall_of_China_July_2006.JPG",
+  "autor": "Velatrix",
+  "licenca": "CC0"
+ },
+ "colombia/sobre/capa.jpg": {
+  "arquivo": "File:Valle de Cocora, Colombia 03.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Valle_de_Cocora,_Colombia_03.jpg",
+  "autor": "Bernard Gagnon",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "croacia/sobre/capa.jpg": {
+  "arquivo": "File:J32 715 Loggia, Trg Svjetog Stjepana.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:J32_715_Loggia,_Trg_Svjetog_Stjepana.jpg",
+  "autor": "Falk2",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "egito/sobre/capa.jpg": {
+  "arquivo": "File:All Gizah Pyramids.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:All_Gizah_Pyramids.jpg",
+  "autor": "Ricardo Liberato",
+  "licenca": "CC BY-SA 2.0"
+ },
+ "estados-unidos/sobre/capa.jpg": {
+  "arquivo": "File:Grand Canyon Hopi Point with rainbow 2013.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Grand_Canyon_Hopi_Point_with_rainbow_2013.jpg",
+  "autor": "Tuxyso",
+  "licenca": "CC BY-SA 3.0"
+ },
+ "franca/sobre/capa.jpg": {
+  "arquivo": "File:Mont St Michel at sunrise.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Mont_St_Michel_at_sunrise.jpg",
+  "autor": "Lynx1211",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "noruega/sobre/capa.jpg": {
+  "arquivo": "File:Geirangerfjord from Ørnesvingen, 2013 June.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Geirangerfjord_from_%C3%98rnesvingen,_2013_June.jpg",
+  "autor": "Ximonic (Simo Räsänen)",
+  "licenca": "CC BY-SA 3.0"
+ },
+ "tailandia/sobre/capa.jpg": {
+  "arquivo": "File:เศียรพระพุทธรูปในรากโพธิ์.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:%E0%B9%80%E0%B8%A8%E0%B8%B5%E0%B8%A2%E0%B8%A3%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%9E%E0%B8%B8%E0%B8%97%E0%B8%98%E0%B8%A3%E0%B8%B9%E0%B8%9B%E0%B9%83%E0%B8%99%E0%B8%A3%E0%B8%B2%E0%B8%81%E0%B9%82%E0%B8%9E%E0%B8%98%E0%B8%B4%E0%B9%8C.jpg",
+  "autor": "Siripatwongpin",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "argentina/sobre/capa.jpg": {
+  "arquivo": "File:Glaciar Perito Moreno5 - Argentina.JPG",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Glaciar_Perito_Moreno5_-_Argentina.JPG",
+  "autor": "Diego Delso",
+  "licenca": "CC BY-SA 3.0"
+ },
+ "chile/sobre/capa.jpg": {
+  "arquivo": "File:Cuernos del Paine in Torres del Paine National Park.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Cuernos_del_Paine_in_Torres_del_Paine_National_Park.jpg",
+  "autor": "Pedro Szekely from Los Angeles, USA",
+  "licenca": "CC BY-SA 2.0"
+ },
+ "singapura/sobre/capa.jpg": {
+  "arquivo": "File:Marina Bay Sands and illuminated polyhedral building Louis Vuitton over the water at blue hour with pink clouds in Singapore.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Marina_Bay_Sands_and_illuminated_polyhedral_building_Louis_Vuitton_over_the_water_at_blue_hour_with_pink_clouds_in_Singapore.jpg",
+  "autor": "Basile Morin",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "turquia/sobre/capa.jpg": {
+  "arquivo": "File:Hot air balloon start in Cappadocia 2014.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Hot_air_balloon_start_in_Cappadocia_2014.jpg",
+  "autor": "Wolfgang Moroder",
+  "licenca": "CC BY-SA 3.0"
+ },
+ "albania/sobre/capa.jpg": {
+  "arquivo": "File:Berat (by Pudelek).jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Berat_(by_Pudelek).jpg",
+  "autor": "Pudelek",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "grecia/sobre/capa.jpg": {
+  "arquivo": "File:1000 Three domes of Oia in Santorini Photo by Giles Laurent.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:1000_Three_domes_of_Oia_in_Santorini_Photo_by_Giles_Laurent.jpg",
+  "autor": "Giles Laurent",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "sri-lanka/sobre/capa.jpg": {
+  "arquivo": "File:Sigiriya lion rock aerial (29448590113).jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Sigiriya_lion_rock_aerial_(29448590113).jpg",
+  "autor": "dronepicr",
+  "licenca": "CC BY 2.0"
+ },
+ "emirados-arabes-unidos/sobre/capa.jpg": {
+  "arquivo": "File:Dubai Skyline mit Burj Khalifa (18241030269).jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Dubai_Skyline_mit_Burj_Khalifa_(18241030269).jpg",
+  "autor": "Tim Reckmann from Hamm, Deutschland",
+  "licenca": "CC BY 2.0"
+ },
+ "uruguai/sobre/capa.jpg": {
+  "arquivo": "File:Casapueblo (8452841167).jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Casapueblo_(8452841167).jpg",
+  "autor": "Davi Sanchez",
+  "licenca": "CC BY 2.0"
+ },
+ "filipinas/sobre/capa.jpg": {
+  "arquivo": "File:Banaue Philippines Batad-Rice-Terraces-02.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Banaue_Philippines_Batad-Rice-Terraces-02.jpg",
+  "autor": "CEphoto, Uwe Aranas",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "monaco/sobre/capa.jpg": {
+  "arquivo": "File:Casino de Montecarlo, Mónaco, 2016-06-23, DD 06.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Casino_de_Montecarlo,_M%C3%B3naco,_2016-06-23,_DD_06.jpg",
+  "autor": "Diego Delso",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "tunisia/sobre/capa.jpg": {
+  "arquivo": "File:Gulf of Tunis in golden hour from SidiBoussaid Hill.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Gulf_of_Tunis_in_golden_hour_from_SidiBoussaid_Hill.jpg",
+  "autor": "IssamBarhoumi",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "inglaterra/sobre/capa.jpg": {
+  "arquivo": "File:Palace of Westminster from the dome on Methodist Central Hall.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Palace_of_Westminster_from_the_dome_on_Methodist_Central_Hall.jpg",
+  "autor": "Colin",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "hungria/sobre/capa.jpg": {
+  "arquivo": "File:HUN-2015-Budapest-Hungarian Parliament (Budapest) 2015-02.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:HUN-2015-Budapest-Hungarian_Parliament_(Budapest)_2015-02.jpg",
+  "autor": "Godot13",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "malta/sobre/capa.jpg": {
+  "arquivo": "File:Saint Christopher Street in Valletta (32711).jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Saint_Christopher_Street_in_Valletta_(32711).jpg",
+  "autor": "Rhododendrites",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "italia/sobre/capa.jpg": {
+  "arquivo": "File:Rom (IT), Kolosseum -- 2024 -- 0610.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Rom_(IT),_Kolosseum_--_2024_--_0610.jpg",
+  "autor": "Anil Öztas",
+  "licenca": "CC BY 4.0"
+ },
+ "suica/sobre/capa.jpg": {
+  "arquivo": "File:Matterhorn, March 2019 (01).jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Matterhorn,_March_2019_(01).jpg",
+  "autor": "Liridon",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "alemanha/sobre/capa.jpg": {
+  "arquivo": "File:Brandenburger Tor morgens.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Brandenburger_Tor_morgens.jpg",
+  "autor": "Thomas Wolf, www.foto-tw.de",
+  "licenca": "CC BY-SA 3.0"
+ },
+ "portugal/sobre/capa.jpg": {
+  "arquivo": "File:Torre de Belém, Lisboa, Portugal, 2012-05-12, DD 16.JPG",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Torre_de_Bel%C3%A9m,_Lisboa,_Portugal,_2012-05-12,_DD_16.JPG",
+  "autor": "Diego Delso",
+  "licenca": "CC BY-SA 3.0"
+ },
+ "espanha/sobre/capa.jpg": {
+  "arquivo": "File:Sagrada Familia March 2015-10a.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Sagrada_Familia_March_2015-10a.jpg",
+  "autor": "Alvesgaspar",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "republica-tcheca/sobre/capa.jpg": {
+  "arquivo": "File:Prague skyline at dawn.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Prague_skyline_at_dawn.jpg",
+  "autor": "Petar Milošević",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "eslovaquia/sobre/capa.jpg": {
+  "arquivo": "File:Bratislava Castle with Danube.jpeg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Bratislava_Castle_with_Danube.jpeg",
+  "autor": "Ingo Mehling",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "belgica/sobre/capa.jpg": {
+  "arquivo": "File:Edificios en la Grand-Place, Bruselas, Bélgica, 2021-12-15, DD 184-186 HDR.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Edificios_en_la_Grand-Place,_Bruselas,_B%C3%A9lgica,_2021-12-15,_DD_184-186_HDR.jpg",
+  "autor": "Diego Delso",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "holanda/sobre/capa.jpg": {
+  "arquivo": "File:The windmills of Kinderdijk.JPG",
+  "pagina": "https://commons.wikimedia.org/wiki/File:The_windmills_of_Kinderdijk.JPG",
+  "autor": "Tarod",
+  "licenca": "CC BY-SA 3.0 nl"
+ },
+ "brasil/sobre/capa.jpg": {
+  "arquivo": "File:Brazilian National Congress.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Brazilian_National_Congress.jpg",
+  "autor": "Eurico Zimbres",
+  "licenca": "CC BY-SA 2.5"
  }
 }

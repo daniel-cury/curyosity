@@ -52,8 +52,16 @@ export type Pais = {
   /** "na Noruega", "no Brasil", "em Portugal" (campo `preposicao` do _pais.mdx) */
   emNome: string;
   lugares: Lugar[];
+  /**
+   * Post geral do país (`_sobre.mdx`): primeiro card da roda, em /<pais>/sobre.
+   * Não conta como lugar nem tem ponto no mapa.
+   */
+  sobre?: Lugar;
   temPosts: boolean;
 };
+
+/** Slug (e endereço) do post geral de cada país. */
+export const SLUG_SOBRE = "sobre";
 
 /** O mínimo que o globo precisa saber de cada país visitado. */
 export type PaisNoGlobo = {
@@ -120,7 +128,11 @@ function lerCoordenadas(v: unknown, arquivo: string): [number, number][] {
   });
 }
 
-function lerLugar(arquivo: string, pais: string): Lugar {
+function lerLugar(
+  arquivo: string,
+  pais: string,
+  padrao: { titulo?: string; capa?: string; slug?: string } = {},
+): Lugar {
   const { data: fm, content } = matter(fs.readFileSync(arquivo, "utf8"));
   const rascunho = fm.rascunho === true;
   // Em rascunhos, data/publicadoEm/resumo podem ficar para depois.
@@ -135,11 +147,11 @@ function lerLugar(arquivo: string, pais: string): Lugar {
       })
     : [];
   return {
-    slug: opcional(fm.slug) ?? path.basename(arquivo, ".mdx"),
+    slug: padrao.slug ?? opcional(fm.slug) ?? path.basename(arquivo, ".mdx"),
     pais,
-    titulo: texto(fm.titulo, arquivo, "titulo"),
+    titulo: opcional(fm.titulo) ?? texto(padrao.titulo, arquivo, "titulo"),
     regiao: opcional(fm.regiao),
-    capa: texto(fm.capa, arquivo, "capa"),
+    capa: opcional(fm.capa) ?? texto(padrao.capa, arquivo, "capa"),
     legendaCapa: opcional(fm.legendaCapa),
     creditoCapa: opcional(fm.creditoCapa),
     data: dataOpcional("data"),
@@ -202,17 +214,32 @@ export function todosOsPaises(): Pais[] {
         .sort(porData);
       const slugs = new Set<string>();
       for (const l of lugares) {
+        if (l.slug === SLUG_SOBRE) {
+          throw new ErroConteudo(pasta, `o slug "${SLUG_SOBRE}" é reservado para o _sobre.mdx`);
+        }
         if (slugs.has(l.slug)) throw new ErroConteudo(pasta, `slug repetido: "${l.slug}"`);
         slugs.add(l.slug);
       }
       const nome = texto(fm.nome, arqPais, "nome");
+      const preposicao = opcional(fm.preposicao) ?? "em";
+      const arqSobre = path.join(pasta, "_sobre.mdx");
+      // "na China" → "a China", "no Brasil" → "o Brasil", "em Portugal" → "Portugal"
+      const comArtigo = preposicao === "em" ? nome : `${preposicao.slice(1)} ${nome}`;
+      const sobre = fs.existsSync(arqSobre)
+        ? lerLugar(arqSobre, dir.name, {
+            slug: SLUG_SOBRE,
+            titulo: `Sobre ${comArtigo}`,
+            capa: lugares[0]?.capa,
+          })
+        : undefined;
       return {
         slug: dir.name,
         nome,
-        emNome: `${opcional(fm.preposicao) ?? "em"} ${nome}`,
+        emNome: `${preposicao} ${nome}`,
         codigo,
         ordem: typeof fm.ordem === "number" ? fm.ordem : undefined,
         lugares,
+        sobre,
         temPosts: lugares.length > 0,
       };
     });
@@ -244,8 +271,20 @@ export function getPais(slug: string): Pais | undefined {
   return todosOsPaises().find((p) => p.slug === slug);
 }
 
+/**
+ * Post geral que entra na roda e ganha página. Rascunho só aparece no
+ * `npm run dev`: no site publicado o país fica sem o card até você publicar.
+ */
+export function sobreVisivel(pais: Pais): Lugar | undefined {
+  const s = pais.sobre;
+  return s && (!s.rascunho || process.env.NODE_ENV === "development") ? s : undefined;
+}
+
+/** Inclui o post geral (`sobre`), se existir. */
 export function getLugar(pais: string, lugar: string): Lugar | undefined {
-  return getPais(pais)?.lugares.find((l) => l.slug === lugar);
+  const p = getPais(pais);
+  if (!p) return undefined;
+  return lugar === SLUG_SOBRE ? p.sobre : p.lugares.find((l) => l.slug === lugar);
 }
 
 export function paisesNoGlobo(): PaisNoGlobo[] {

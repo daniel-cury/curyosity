@@ -6,7 +6,7 @@ import { ArrowLeft } from "lucide-react";
 
 import { componentesMdx } from "@/components/post/mdx";
 import { comBase } from "@/lib/caminho";
-import { getLugar, getPais, todosOsPaises } from "@/lib/conteudo";
+import { getLugar, getPais, sobreVisivel, todosOsPaises } from "@/lib/conteudo";
 import { dataCompleta, mesAno } from "@/lib/datas";
 
 // Versão provisória (fase 4). O layout editorial completo vem na fase 5.
@@ -17,7 +17,11 @@ const MOSTRAR_RASCUNHOS = process.env.NODE_ENV === "development";
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return todosOsPaises().flatMap((p) => p.lugares.map((l) => ({ pais: p.slug, lugar: l.slug })));
+  return todosOsPaises().flatMap((p) =>
+    [sobreVisivel(p), ...p.lugares]
+      .filter((l) => l !== undefined)
+      .map((l) => ({ pais: p.slug, lugar: l.slug })),
+  );
 }
 
 export async function generateMetadata(props: PageProps<"/[pais]/[lugar]">): Promise<Metadata> {
@@ -36,6 +40,7 @@ export default async function LugarPage(props: PageProps<"/[pais]/[lugar]">) {
   const pais = getPais(paisSlug);
   const lugar = getLugar(paisSlug, slug);
   if (!pais || !lugar) notFound();
+  if (lugar === pais.sobre && !sobreVisivel(pais)) notFound();
 
   const emBreve = lugar.rascunho && !MOSTRAR_RASCUNHOS;
   const content = emBreve
