@@ -75,9 +75,11 @@ Componentes que você pode usar no texto:
 
 ### Links de afiliado (Travelpayouts)
 
-- Link comum no texto: `[Klook](https://www.klook.com/...)`. O script Drive da
-  Travelpayouts (em `app/layout.tsx`) converte sozinho os links das marcas que você
-  ativou no painel. Também dá para colar um link gerado no painel (`tp.media/...`).
+- Gere o link no painel da Travelpayouts (Ferramentas → Links, escolha a marca e cole
+  a página do hotel/passeio) e use no texto: `[Klook](https://tp.media/r?...)`.
+  O link já leva o seu código de afiliado; não precisa de script nenhum.
+- Não usamos o script "Drive" da Travelpayouts: além de converter links, ele abre
+  páginas de anúncio (popunder) quando o visitante clica.
 - `<Reserva>` (acima) é o cartão com botão, para destacar uma recomendação.
 - Links para os domínios de `lib/afiliados.ts` ganham `rel="sponsored"` e fazem o post
   mostrar, no fim, o aviso "Alguns links deste post são de afiliado". Se usar uma

@@ -40,21 +40,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="pt-BR"
       className={`dark ${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <head>
-        {/* Travelpayouts (Drive): transforma links de viagem em links de afiliado. */}
-        <script
-          data-cmp-ab="2"
-          dangerouslySetInnerHTML={{
-            __html: `(function () {
-  var script = document.createElement("script");
-  script.async = 1;
-  script.setAttribute("data-cmp-ab", "2");
-  script.src = "https://emrldco.com/NjEyNzQy.js?t=612742";
-  document.head.appendChild(script);
-})();`,
-          }}
-        />
-      </head>
       <body className="bg-background text-foreground flex min-h-full flex-col">
         {children}
       </body>

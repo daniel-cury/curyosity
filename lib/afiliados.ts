@@ -1,8 +1,9 @@
 /**
  * Domínios tratados como links de afiliado (Travelpayouts e marcas parceiras).
  * Links para eles ganham rel="sponsored" e fazem o post mostrar o aviso de
- * afiliado no fim. O script Drive (app/layout.tsx) converte sozinho os links
- * das marcas que você ativou no painel da Travelpayouts.
+ * afiliado no fim. Use links gerados no painel da Travelpayouts (tp.media/…
+ * ou o link curto da marca): eles já levam o seu código de afiliado.
+ * Não usamos o script Drive da Travelpayouts: ele abre anúncios (popunder).
  *
  * Usa uma marca que não está aqui? Adicione o domínio (sem "www.").
  */
@@ -10,6 +11,9 @@ export const DOMINIOS_AFILIADOS = [
   // Links gerados no painel da Travelpayouts
   "tp.media",
   "tp.st",
+  "tpk.lv",
+  "tpm.lv",
+  "tpm.li",
   // Hospedagem
   "trip.com",
   "agoda.com",
